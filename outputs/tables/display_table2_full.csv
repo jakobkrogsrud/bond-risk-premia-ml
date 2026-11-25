@@ -1,0 +1,23 @@
+Model,2y,3y,4y,5y,7y,10y,EW
+PCA - first 8 PC'S,-5.2,0.6,3.1,5.5,6.4,7.1,4.9
+PCA as in Ludvigson and Ng (2009),2.0,4.7,6.4,6.2,2.4,-2.1,2.9
+PLS - 8 components,-69.2,-45.6,-34.2,-27.5,-18.5,-10.6,-25.8
+Ridge (using CP factor),-37.7,-18.2,-7.3,-2.8,3.1,5.0,-1.1
+Lasso (using CP factor),3.3,7.5,11.3,14.6,22.7,24.9,21.6
+Elastic net (using CP factor),3.2,7.6,12.1,15.8,22.6,26.9,22.4
+Ridge (using fwd rates directly),-46.0,-30.8,-23.9,-18.7,-10.6,-7.5,-16.3
+Lasso (using fwd rates directly),12.3,15.1,15.2,16.1,16.7,21.2,19.7
+Elastic net (using fwd rates directly),12.6,15.1,15.9,14.9,17.5,21.5,19.9
+Gradient boosted tree,3.5,4.1,4.2,7.8,9.4,19.5,11.7
+Random forest,34.0,37.0,40.2,42.6,43.8,44.3,43.4
+Extreme tree,47.6,49.7,52.1,54.1,55.5,56.9,55.3
+"NN 1 layer (32 nodes), fwd rates direct",20.7,27.0,30.7,31.9,33.0,35.0,33.6
+"NN 2 layer (32, 16 nodes), fwd rates direct",24.7,30.5,33.5,35.3,35.6,36.8,36.5
+"NN 3 layer (32, 16, 8 nodes), fwd rates direct",25.3,30.1,32.6,34.8,34.8,35.3,35.4
+"NN 1 layer (32 nodes), fwd rates net (1 layer: 3 nodes)",4.3,16.5,22.6,27.0,29.6,34.0,29.1
+"NN 2 layer (32,16, nodes), fwd rates net (1 layer: 3 nodes)",13.9,24.8,30.4,33.5,34.7,36.7,34.8
+"NN 3 layer (32,16, 8 nodes), fwd rates net (1 layer: 3 nodes)",14.1,24.0,30.8,34.7,36.3,38.9,36.2
+"NN 1 layer group ensem (1 node per group), fwd rates direct",23.8,28.9,31.2,32.5,31.3,31.3,32.3
+"NN 1 layer group ensem (1 node per group), fwd rates net (1 layer: 3 nodes)",22.2,29.1,33.4,35.7,37.0,39.4,37.6
+"NN 2 layer group ensem (2,1 nodes per group / hidden layer), fwd rates net (2 layer: 3 nodes)",16.9,25.3,29.9,32.6,34.3,37.3,34.7
+"NN 3 layer group ensem (3, 2, 1 nodes per group / hidden layer), fwd rates net (3 layer: 3 nodes)",15.1,23.8,27.6,30.2,31.1,33.7,31.8

@@ -1,0 +1,25 @@
+Model,Paper,Ours (paper conv.),CW p,Ours (realised),Ours (strict)
+PCA (10 components),-17.7,-21.0,0.117,-49.1,-49.1
+PCA (5 components),-20.0,-24.4,0.104,-42.2,-42.2
+PCA (3 components),1.0,-2.4,0.035,-11.9,-11.9
+PCA-squared (5 components),-22.4,-23.2,0.063,-62.5,-62.5
+PCA-squared (3 components),-22.5,-18.7,0.062,-50.0,-50.0
+Partial least squares (5 components),-24.8,-19.8,0.096,-45.2,-45.2
+Partial least squares (3 components),-20.2,-22.7,0.093,-43.0,-43.0
+Ridge,-9.9,-9.3,0.056,-27.0,-26.7
+Lasso,2.3,3.6,0.023,-19.1,-10.5
+Elastic net,0.7,3.4,0.024,-19.1,-11.2
+Gradient boosted tree,8.9,-4.2,0.604,,-13.7
+Random forest,15.9,20.7,<0.001,-80.8,-80.8
+Extreme tree,17.9,28.4,<0.001,-65.4,-65.4
+NN - 1 layer (3 nodes),23.0,17.4,0.003,-6.6,-20.3
+NN - 1 layer (5 nodes),18.2,12.1,0.005,,-20.1
+NN - 1 layer (7 nodes),11.5,12.4,0.006,,-15.5
+NN - 2 layer (3 nodes each),16.4,18.1,0.003,,-6.0
+NN - 2 layer (5 nodes each),20.2,20.4,0.004,,-11.4
+NN - 2 layer (7 nodes each),23.1,18.6,0.003,,-6.8
+NN - 3 layer (3 nodes each),12.9,17.5,0.007,,-7.3
+NN - 3 layer (5 nodes each),11.7,19.8,0.005,,-8.7
+NN - 3 layer (7 nodes each),10.8,21.3,0.004,,-5.7
+"NN - 3 layer (5,4,3 nodes each)",8.0,19.0,0.006,,-9.5
+"NN - 1 layer (7 nodes), lagged inputs: t-1:t-11",20.6,15.4,0.013,,-47.8

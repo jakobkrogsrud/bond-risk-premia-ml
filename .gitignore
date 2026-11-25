@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/raw/*
+!data/raw/manual/
+data/raw/manual/*
+!data/raw/manual/README.md
+data/processed/
+outputs/forecasts/*.tmp
+outputs/forecasts/stale*/
+!data/raw/checksums.txt
+logs/
+outputs/forecasts/*_fast.csv.gz
+~$*.docx
