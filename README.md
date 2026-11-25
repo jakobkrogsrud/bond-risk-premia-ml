@@ -32,7 +32,7 @@ python -m pytest -q              # unit tests
 `run_all.py` reuses the forecasts in `outputs/forecasts` (about 25 MB), so the default run only
 recomputes the economic evaluation, tables, figures, `outputs/tables/numbers.json` and the Word
 manuscript. To re-estimate everything, delete `outputs/forecasts/*.csv.gz`: about 200
-model-hours, roughly a day on 8 cores. On Google Colab, open `notebooks/colab_run.ipynb`.
+model-hours, roughly a day on 8 cores. On Google Colab, open `notebooks/colab_run.ipynb` (the repository is private: add a `GH_TOKEN` secret, see the first cell).
 
 ## Data
 
