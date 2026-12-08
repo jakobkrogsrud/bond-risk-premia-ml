@@ -126,5 +126,9 @@ These cover:
 
 ## Use of generative AI
 
-Claude (Anthropic) was used for code scaffolding, debugging and drafting. The author checked and
-is responsible for all code, results and interpretation.
+Claude Code (Anthropic, https://claude.com/claude-code) was used to plan the project, write and
+debug most of the code and tests, read the authors' replication code, and draft the manuscript
+and slides. Its output was cross-checked against the published paper, the authors' code and the
+unit tests. The full acknowledgement, with the prompts used, is in the manuscript's "Use of
+Generative AI" section. The author reviewed and is responsible for all code, results and
+interpretation.

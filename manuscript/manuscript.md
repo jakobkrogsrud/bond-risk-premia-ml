@@ -149,4 +149,14 @@ The repository (https://github.com/jakobkrogsrud/bond-risk-premia-ml; access on 
 
 ## Use of Generative AI
 
-Claude Code (Anthropic) was used to scaffold and debug the code, to read the authors' replication code, and to draft and edit parts of the text. All design decisions, results and their interpretation were checked by the author, who takes full responsibility for the content.
+I acknowledge the use of Claude Code (Anthropic, https://claude.com/claude-code; model Claude Opus 5.5), an AI assistant that worked in my code editor with access to the project folder. I used it to:
+
+- plan the project: choose the replication target from the approved list, write the project specification, schedule and scope cuts;
+- write and debug most of the Python code (data download, model estimation, evaluation, tables, figures, the Colab notebook) and the unit tests;
+- read the authors' replication code and Internet Appendix and compare them with the paper. While doing so, it flagged that the authors' training samples contain twelve-month returns that are not yet realised at the forecast date; I checked this in their code and the project then quantified it;
+- draft and edit the text of this manuscript and the presentation slides;
+- explain the methods and results to me in plain language and prepare answers for the defense.
+
+The prompts used include: "Continue the capstone project"; "Explain to me like I'm a child the abstract part in the manuscript. Also explain what is different from the paper to this model, what is good in comparison to the paper, what is bad? Why is it worse than the paper?"; "How do I try the model myself"; "The code must be clean, documented, and executable… what does he mean"; "Let's keep the 3-slide structure and put the flip-the-switch feature on slide 2"; "Didn't the researchers know that it was peeking though? Why did they train it that way?"; "Does my model fit the requirements of applying it to a new financial context?"; and, in earlier sessions, requests to select a paper and plan a Type B replication, to build the data pipeline and models, to find out why results differed from the paper, and to draft the manuscript.
+
+The output of these prompts was used as follows. The code produced every forecast, table, figure and number in this document; no number was typed by hand (`scripts/make_numbers.py` writes them from the result files). The output was not taken at face value. It was cross-checked against the published paper (Tables 1 and 2 are reproduced under the authors' design), against the authors' own code (our R²_oos matches their `R2OOS` function in a unit test), and with tests of data identities and of the absence of look-ahead in the strict design. Errors found through these checks, among them a reversed sign in the Diebold–Mariano test, a bug in the real-time data panel and an outlier in the FRED-MD data, were fixed and are documented in the repository. I reviewed the code, text and slides and am responsible for any errors or omissions.
