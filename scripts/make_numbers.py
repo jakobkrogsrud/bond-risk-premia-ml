@@ -98,6 +98,9 @@ def main():
             lin = la[la.index.isin(LINEAR)]
             if len(lin):
                 N[f"la_{short}_lin_min"], N[f"la_{short}_lin_max"] = f1(lin.max()), f1(lin.min())
+                # size of the drop, as a positive number, for "falls by X to Y pp"
+                N[f"la_{short}_lin_drop_min"] = f1(-lin.max())
+                N[f"la_{short}_lin_drop_max"] = f1(-lin.min())
         if (short, "paper") in res and (short, "strict") in res:
             a, b = res[(short, "paper")], res[(short, "strict")]
             common = a.index.intersection(b.index)

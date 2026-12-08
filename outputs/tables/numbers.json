@@ -380,6 +380,8 @@
  "la_t1_enet": "-22.5",
  "la_t1_et": "-93.8",
  "la_t1_lasso": "-22.7",
+ "la_t1_lin_drop_max": "39.4",
+ "la_t1_lin_drop_min": "9.5",
  "la_t1_lin_max": "-39.4",
  "la_t1_lin_min": "-9.5",
  "la_t1_nn1_3": "-24.0",

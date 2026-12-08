@@ -4,7 +4,7 @@
 
 Markdown subset:
   # Title / ## Section / ### Subsection, blank-line separated paragraphs,
-  "- " bullets, **bold** and *italic* inline,
+  "- " bullets, **bold**, *italic* and `code` inline,
   [[table:<csv in outputs/tables>|<caption>|<col1,col2,...>|<decimals>]]  (columns optional)
   [[figure:<png in outputs/figures>|<caption>|<width cm>]]
   {{key}} placeholders, filled from outputs/tables/numbers.json (written by make_numbers.py)
@@ -65,13 +65,35 @@ def number_refs(text: str) -> str:
 
 
 def add_inline(par, text: str):
-    for tok in re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*)", text):
-        if tok.startswith("**") and tok.endswith("**"):
+    for tok in re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)", text):
+        if tok.startswith("`") and tok.endswith("`") and len(tok) > 1:
+            par.add_run(tok[1:-1]).font.name = "Consolas"
+        elif tok.startswith("**") and tok.endswith("**"):
             par.add_run(tok[2:-2]).bold = True
         elif tok.startswith("*") and tok.endswith("*") and len(tok) > 1:
             par.add_run(tok[1:-1]).italic = True
         elif tok:
             par.add_run(tok)
+
+
+# readable headings and labels for the raw result tables (display_*.csv are already formatted)
+COL_NAMES = {"model": "Model", "min_samples_leaf": "Min. leaf size", "convention": "Design",
+             "xr2": "2y", "xr3": "3y", "xr4": "4y", "xr5": "5y", "xr7": "7y", "xr10": "10y",
+             "maturity": "Maturity", "regime": "Regime", "n": "Months", "R2oos": "R²_oos (%)",
+             "Sharpe": "Sharpe ratio"}
+CELL_NAMES = {"pca": "PCA (3)", "et": "Extreme tree", "nn": "NN 1 layer (3)",
+              "Exp": "Expansion", "Rec": "Recession"}
+TEXT_WIDTH_CM = 16.0
+
+
+def set_widths(t, first_cm: float):
+    """Wide first (label) column, the rest share the remaining text width."""
+    n = len(t.columns)
+    rest = (TEXT_WIDTH_CM - first_cm) / max(n - 1, 1)
+    t.autofit = False
+    for row in t.rows:
+        for j, c in enumerate(row.cells):
+            c.width = Cm(first_cm if j == 0 else rest)
 
 
 def add_table(doc, spec: str, counter: list):
@@ -95,6 +117,8 @@ def add_table(doc, spec: str, counter: list):
         df = pd.read_csv(path)
     if cols:
         df = df[[c for c in cols if c in df.columns]]
+    if not name.startswith("display_"):
+        df = df.replace(CELL_NAMES).rename(columns=COL_NAMES)
     t = doc.add_table(rows=1, cols=len(df.columns))
     t.style = "Light Grid Accent 1"
     for j, c in enumerate(df.columns):
@@ -108,6 +132,7 @@ def add_table(doc, spec: str, counter: list):
             for p in c.paragraphs:
                 for run in p.runs:
                     run.font.size = Pt(8)
+    set_widths(t, 4.6 if name.startswith("display_") else 2.6)
 
 
 def add_figure(doc, spec: str, counter: list):

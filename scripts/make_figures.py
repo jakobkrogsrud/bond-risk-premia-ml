@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
+import matplotlib.dates as mdates  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -83,10 +84,10 @@ def fig1():
                 if v < lo:
                     ax.text(lo + 0.5, yi + dy, f"{v:.0f}", va="center", ha="left",
                             fontsize=6.5, color="white", fontweight="bold")
-        ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.12 - 0.6 / len(m)), ncol=3,
+        ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.06 - 0.6 / len(m)), ncol=3,
                   fontsize=7, frameon=False)
         fig.tight_layout()
-        fig.savefig(FIGURES / fname)
+        fig.savefig(FIGURES / fname, bbox_inches="tight")  # keep the legend below the axis
         plt.close(fig)
         print("wrote", fname)
 
@@ -118,6 +119,8 @@ def fig2():
         ax.axvline(pd.Timestamp("2018-01-31"), color="k", ls=":", lw=0.8)
         ax.axhline(0, color="k", lw=0.6)
         ax.set_title({"paper": "Paper convention", "strict": "Strict (real-time)"}[conv])
+        ax.xaxis.set_major_locator(mdates.YearLocator(8, month=1, day=1))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     axes[0].set_ylabel("Cumulative SSE(EH) − SSE(model), 10y bond")
     axes[0].legend(fontsize=7, frameon=False)
     fig.tight_layout()
