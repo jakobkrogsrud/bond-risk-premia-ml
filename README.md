@@ -1,5 +1,7 @@
 # Bond Risk Premiums with Machine Learning: replication and extension
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jakobkrogsrud/bond-risk-premia-ml/blob/main/notebooks/colab_run.ipynb)
+
 Replication of **Bianchi, Büchner & Tamoni (2021), "Bond Risk Premiums with Machine Learning",
 *Review of Financial Studies* 34(2), 1046–1089**, a look-ahead critique and three extensions:
 
