@@ -1,6 +1,14 @@
 # Bond Risk Premia with Machine Learning: A Replication, a Look-Ahead Critique and Three Extensions
 
-AI for Finance – Capstone Project (Type B: Replication & Extension) · Jakob Krogsrud · December 2026
+**Jakob Krogsrud**
+
+Capstone Project · Type B: Replication & Extension
+
+AI for Finance · BBA · December 2026
+
+Word count (main text, excluding abstract, tables, figures, references and annexes): {{word_count}}
+
+Code: https://github.com/jakobkrogsrud/bond-risk-premia-ml
 
 ## Abstract
 

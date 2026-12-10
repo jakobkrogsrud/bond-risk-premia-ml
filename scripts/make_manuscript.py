@@ -10,7 +10,9 @@ Markdown subset:
   {{key}} placeholders, filled from outputs/tables/numbers.json (written by make_numbers.py)
   @fig:<png stem> / @tab:<csv stem> cross-references, numbered in order of appearance
 Sections whose heading starts with "Abstract", "Annex", "Appendix" or "References" are
-excluded from the word count, as are tables and figure captions (course rules).
+excluded from the word count, as are tables and figure captions (course rules). The cover
+(everything before the first "## " heading) is not main text and is not counted either.
+{{word_count}} on the cover is filled with the resulting count.
 """
 
 from __future__ import annotations
@@ -153,17 +155,36 @@ def add_figure(doc, spec: str, counter: list):
     cap.runs[-1].font.size = Pt(9)
 
 
+def count_words(text: str) -> tuple[int, dict]:
+    """Main-text words: paragraphs and bullets after the first "## " heading, outside
+    excluded sections; tables, figures and headings are not counted."""
+    counted, per_section, current, excluded = 0, {}, None, True
+    for block in re.split(r"\n\s*\n", text.strip()):
+        b = block.strip()
+        if b.startswith(("[[table:", "[[figure:", "# ", "### ")):
+            continue
+        if b.startswith("## "):
+            current = b[3:].strip()
+            excluded = current.lower().startswith(EXCLUDED)
+            continue
+        if current is not None and not excluded:
+            n = len(re.sub(r"[*_#]", "", b).split())
+            counted += n
+            per_section[current] = per_section.get(current, 0) + n
+    return counted, per_section
+
+
 def main():
     nums_path = TABLES / "numbers.json"
     nums = json.loads(nums_path.read_text()) if nums_path.exists() else {}
-    text = number_refs(fill(SRC.read_text(encoding="utf-8"), nums))
+    raw = SRC.read_text(encoding="utf-8")
+    counted, per_section = count_words(number_refs(fill(raw, {**nums, "word_count": "0"})))
+    nums["word_count"] = f"{counted:,}"
+    text = number_refs(fill(raw, nums))
     doc = Document()
     st = doc.styles["Normal"]
     st.font.name, st.font.size = "Calibri", Pt(11)
     tables, figs = [0], [0]
-    counted, section_excluded = 0, False
-    per_section = {}
-    current = "front"
     for block in re.split(r"\n\s*\n", text.strip()):
         b = block.strip()
         if b.startswith("[[table:"):
@@ -179,9 +200,6 @@ def main():
             lvl = 1 if b.startswith("## ") else 2
             title = b.lstrip("#").strip()
             h = doc.add_heading(title, level=lvl)
-            if lvl == 1:
-                current = title
-                section_excluded = title.lower().startswith(EXCLUDED)
             for run in h.runs:
                 run.font.color.rgb = RGBColor(0x1F, 0x3A, 0x5F)
             continue
@@ -191,10 +209,6 @@ def main():
                 add_inline(doc.add_paragraph(style="List Bullet"), ln[2:])
         else:
             add_inline(doc.add_paragraph(), " ".join(ln.strip() for ln in lines))
-        if not section_excluded:
-            n = len(re.sub(r"[*_#]", "", b).split())
-            counted += n
-            per_section[current] = per_section.get(current, 0) + n
     OUT.parent.mkdir(exist_ok=True)
     doc.save(OUT)
     print(f"wrote {OUT}")
