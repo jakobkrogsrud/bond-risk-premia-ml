@@ -65,9 +65,9 @@ def display(table: str, res: dict):
     if "paper" not in res:
         return
     base = res["paper"][["model", "label", "paper_EW", "EW", "p_EW"]].rename(
-        columns={"label": "Model", "paper_EW": "Paper", "EW": "Ours (paper conv.)",
+        columns={"label": "Model", "paper_EW": "Paper", "EW": "Mine (paper conv.)",
                  "p_EW": "CW p"})
-    for conv, col in (("realised", "Ours (realised)"), ("strict", "Ours (strict)")):
+    for conv, col in (("realised", "Mine (realised)"), ("strict", "Mine (strict)")):
         if conv in res:
             base = base.merge(res[conv][["model", "EW"]].rename(columns={"EW": col}),
                               on="model", how="left")

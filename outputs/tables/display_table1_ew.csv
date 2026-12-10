@@ -1,4 +1,4 @@
-Model,Paper,Ours (paper conv.),CW p,Ours (realised),Ours (strict)
+Model,Paper,Mine (paper conv.),CW p,Mine (realised),Mine (strict)
 PCA (10 components),-17.7,-21.0,0.117,-49.1,-49.1
 PCA (5 components),-20.0,-24.4,0.104,-42.2,-42.2
 PCA (3 components),1.0,-2.4,0.035,-11.9,-11.9

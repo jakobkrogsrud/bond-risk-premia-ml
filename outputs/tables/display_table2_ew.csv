@@ -1,4 +1,4 @@
-Model,Paper,Ours (paper conv.),CW p,Ours (realised),Ours (strict)
+Model,Paper,Mine (paper conv.),CW p,Mine (realised),Mine (strict)
 PCA - first 8 PC'S,1.8,4.9,0.001,,-17.4
 PCA as in Ludvigson and Ng (2009),-1.3,2.9,0.004,,-21.4
 PLS - 8 components,-6.4,-25.8,<0.001,,-79.4
